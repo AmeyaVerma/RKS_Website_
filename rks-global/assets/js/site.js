@@ -101,7 +101,7 @@
   var groups = ['.index > a', '.cols3 > .col', '.stats > div', '.subs > div', '.faq > div', '.vals > div', '.pn > a',
     '.cinfo > div', 'footer .g > div', '.cta .wrap > *', '.f2 > .fld', '.form > .fld'];
   var singles = [['section > .wrap > .eyebrow', ''], ['.shead', ''], ['.split > .l', 'rv-l'], ['.split > .r', 'rv-r'],
-    ['.mapbox', 'rv-s'], ['.sister', ''], ['.quote', ''], ['.svc .intro', ''], ['.facts', 'rv-r'], ['.form', ''], ['.quote + .by', '']];
+    ['.mapbox', 'rv-s'], ['.band', 'rv-s'], ['.sister', ''], ['.quote', ''], ['.svc .intro', ''], ['.facts', 'rv-r'], ['.form', ''], ['.quote + .by', '']];
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -168,4 +168,21 @@
     b._go = countUp(b);
     cio.observe(b);
   });
+  // Gentle parallax on wide photos (hero and photo band)
+  var pxs = [].slice.call(document.querySelectorAll('.photo .px'));
+  if (pxs.length) {
+    var pxTick = false;
+    var movePx = function () {
+      pxTick = false;
+      var h = window.innerHeight;
+      pxs.forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > h) return;
+        var p = (r.top + r.height / 2 - h / 2) / (h / 2 + r.height / 2); // -1..1
+        el.style.transform = 'translate3d(0,' + (p * r.height * 0.05).toFixed(1) + 'px,0)';
+      });
+    };
+    window.addEventListener('scroll', function () { if (!pxTick) { pxTick = true; requestAnimationFrame(movePx); } }, { passive: true });
+    movePx();
+  }
 })();

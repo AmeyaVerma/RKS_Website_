@@ -413,3 +413,59 @@ section{padding:68px 0}
 .rv.rv-s{transform:scale(.96)}
 .rv.in{opacity:1;transform:none}
 }
+
+/* ===== Photos (Dec 2026, round 2) ===== */
+.photo{margin:0;position:relative;overflow:hidden;border-radius:12px;background:#E3E8F0;box-shadow:0 30px 60px -34px rgba(37,48,128,.5),0 2px 6px -2px rgba(37,48,128,.1)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo .px{position:absolute;left:0;right:0;top:-6%;bottom:-6%}
+.photo:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(37,48,128,.08);pointer-events:none}
+
+/* Hero and home network: photo with the route map as a floating card */
+.duo{position:relative}
+.hero .art.duo{width:min(560px,44vw);flex:none;margin-bottom:28px}
+.hero-photo{aspect-ratio:560/460}
+.hero-photo:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(200deg,rgba(37,48,128,0) 45%,rgba(37,48,128,.35));pointer-events:none}
+.hero .art.duo>svg,.split .r.duo>svg{position:absolute;z-index:2;width:240px;height:auto;left:-56px;bottom:-40px;border-radius:10px;box-shadow:0 24px 48px -20px rgba(37,48,128,.45)}
+.split .r.duo{width:min(520px,44vw);margin-bottom:28px}
+.split .r.duo .photo{aspect-ratio:4/3}
+.split .r.duo>svg{width:210px;left:auto;right:-36px;bottom:-36px}
+
+/* Why RKS photo band */
+.band{margin-top:64px;aspect-ratio:1200/380}
+
+/* Inner page headers with a photo */
+.ph.has-photo{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:64px}
+.ph.has-photo>*{grid-column:1}
+.ph.has-photo>nav.crumb{grid-row:2}
+.ph.has-photo>.eyebrow{grid-row:3}
+.ph.has-photo>h1{grid-row:4}
+.ph.has-photo>p.lead{grid-row:5}
+.ph.has-photo>.ph-photo{grid-column:2;grid-row:1/7;aspect-ratio:4/3;align-self:center}
+
+/* Service thumbnails in the service lists */
+.index .th{flex:none;width:96px;height:72px;margin-right:22px;border-radius:8px;overflow:hidden;background:#E3E8F0;align-self:flex-start;margin-top:2px}
+.index .th img{display:block;width:100%;height:100%;object-fit:cover}
+
+@media (min-width:961px) and (max-width:1100px){.ph.has-photo{grid-template-columns:minmax(0,1fr) 360px;column-gap:40px}}
+@media (max-width:960px){
+.hero .art.duo{width:auto;margin:40px 0 46px}
+.hero-photo{aspect-ratio:4/3}
+.hero .art.duo>svg{width:170px!important;height:auto!important;left:-6px;bottom:-34px}
+.split .r.duo{width:auto;margin-bottom:40px}
+.split .r.duo>svg{width:160px!important;height:auto!important;right:-6px;bottom:-30px}
+.band{margin-top:40px;aspect-ratio:16/9}
+.ph.has-photo{display:block}
+.ph-photo{margin-top:30px;aspect-ratio:16/10}
+.index .th{width:72px;height:54px;margin-right:16px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+@keyframes rk-kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+.hero-photo img{animation:rk-kb 22s ease-in-out infinite alternate;transform-origin:60% 50%}
+.photo .px{will-change:transform}
+.ph-photo img,.band img,.split .r.duo .photo img,.index .th img{transition:transform 1s var(--ease)}
+@media (hover:hover){
+.ph-photo:hover img,.band:hover img,.split .r.duo .photo:hover img{transform:scale(1.05)}
+.index a:hover .th img{transform:scale(1.12)}
+}
+}
