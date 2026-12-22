@@ -247,3 +247,169 @@ button.btn{cursor:pointer;font-family:Inter,system-ui,sans-serif}
 .form-status{margin-top:14px;font-size:14.5px;color:#253080}
 
 @media (max-width:960px){.mnav:not([hidden]){display:block}.f2{grid-template-columns:1fr}header nav{margin-left:auto}header nav>*{margin-left:0}header nav>.menu{margin-left:14px;flex:none;width:36px;height:36px}header nav>.portal{flex:none}}
+
+/* ===== Motion and polish layer (Dec 2026). Look and motion only; content untouched. ===== */
+:root{--navy:#253080;--navy-d:#1A2263;--red:#B81727;--ink:#232323;--mute:#5E6472;--line:#D8DEE7;--soft:#F3F5F9;--ease:cubic-bezier(.22,.61,.36,1);--hh:84px}
+html{scroll-padding-top:calc(var(--hh) + 16px)}
+main{overflow-x:clip}
+h1,h2,h3{text-wrap:balance}
+h1,h2{letter-spacing:-.022em}
+::selection{background:#253080;color:#fff}
+
+/* Sticky header that shrinks on scroll (margin keeps page height steady, so nothing below jumps) */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);transition:box-shadow .3s var(--ease),margin .3s var(--ease),border-color .3s}
+header .wrap{transition:height .3s var(--ease)}
+header .logo img{transition:height .3s var(--ease)}
+.is-scrolled header{box-shadow:0 6px 24px -12px rgba(37,48,128,.28);border-bottom-color:transparent;margin-bottom:20px}
+.is-scrolled header .wrap{height:64px}
+.is-scrolled header .logo img{height:50px}
+.is-scrolled{--hh:64px}
+
+/* Nav: red underline that slides in */
+nav a:not(.portal){position:relative}
+nav a:not(.portal):after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav a:not(.portal):hover:after{transform:scaleX(1);transform-origin:left}
+nav a.on{border-bottom:0;padding-bottom:0}
+nav a.on:after,nav a[aria-current]:after{transform:scaleX(1)}
+.portal{border-radius:4px;transition:background .25s,transform .25s var(--ease),box-shadow .25s}
+.portal:hover{background:var(--navy-d);box-shadow:0 8px 20px -10px rgba(37,48,128,.6)}
+
+/* Buttons and links */
+.btn{border-radius:4px;transition:background .25s,color .25s,transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.btn .ic,.link .ic{transition:transform .3s var(--ease)}
+.btn:hover .ic,.link:hover .ic{transform:translateX(4px)}
+.link .ic path[d^="M7 17"]{transform-origin:center}
+.btn.solid{box-shadow:0 10px 24px -14px rgba(37,48,128,.7)}
+@media (hover:hover){.btn:hover,.portal:hover{transform:translateY(-2px)}.btn.solid:hover{box-shadow:0 14px 28px -12px rgba(37,48,128,.65)}}
+.link{position:relative;width:max-content}
+.link:after{content:'';position:absolute;left:0;bottom:-3px;height:1px;width:calc(100% - 24px);background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.link:hover:after{transform:scaleX(1)}
+footer a{transition:color .2s}
+
+/* Type scale and rhythm */
+section{padding:112px 0}
+.hero h1{font-size:clamp(40px,5vw,68px);letter-spacing:-.03em}
+.shead h2,.split h2{font-size:clamp(30px,3.3vw,46px)}
+.cta h2{font-size:clamp(30px,3.3vw,48px)}
+.ph h1{font-size:clamp(36px,4.4vw,60px);letter-spacing:-.028em}
+.eyebrow{color:var(--red);font-weight:600;letter-spacing:.22em}
+.eyebrow:before{width:32px;height:2px}
+
+/* Hero: slow gradient wash, flowing route lines, pulsing Mumbai marker */
+.hero{position:relative;isolation:isolate}
+.hero:before{content:'';position:absolute;z-index:-1;top:-84px;bottom:-40px;left:-30vw;right:-30vw;background:radial-gradient(38% 55% at 78% 40%,rgba(37,48,128,.10),transparent 70%),radial-gradient(30% 45% at 12% 75%,rgba(184,23,39,.07),transparent 70%),linear-gradient(180deg,#F6F7FB 0%,#fff 85%);background-size:140% 140%,140% 140%,100% 100%;pointer-events:none}
+.hero .art svg,.split .r svg,.mapbox svg{border-radius:10px;box-shadow:0 30px 60px -36px rgba(37,48,128,.45),0 2px 6px -2px rgba(37,48,128,.08)}
+.mapbox{border-radius:10px;overflow:hidden}
+.stats{background:#fff;position:relative}
+.stats b{font-variant-numeric:tabular-nums;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.02em}
+.stats div{position:relative}
+.stats div:after{content:'';position:absolute;left:28px;top:-1px;width:32px;height:2px;background:var(--red)}
+.stats div:first-child:after{left:0}
+
+/* Page headers on inner pages */
+.ph{position:relative;isolation:isolate}
+.ph:before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:radial-gradient(35% 60% at 85% 30%,rgba(37,48,128,.09),transparent 70%),radial-gradient(25% 50% at 5% 90%,rgba(184,23,39,.06),transparent 70%),linear-gradient(180deg,#F6F7FB,#fff);background-size:130% 130%,130% 130%,100% 100%;pointer-events:none}
+.ph:after{content:'';position:absolute;z-index:-1;right:calc(50% - 50vw);top:0;bottom:0;width:46vw;background-image:linear-gradient(#E3E8F0 1px,transparent 1px),linear-gradient(90deg,#E3E8F0 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);opacity:.6;pointer-events:none}
+
+/* Service index rows */
+.index a{position:relative;transition:background .3s var(--ease)}
+.index a>div,.index .no{transition:transform .35s var(--ease),color .3s}
+.index a:before{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.index a:after{content:'';position:absolute;right:14px;top:50%;width:9px;height:9px;border-top:1.5px solid var(--red);border-right:1.5px solid var(--red);transform:translate(-8px,-50%) rotate(45deg);opacity:0;transition:opacity .3s,transform .35s var(--ease)}
+@media (hover:hover){
+.index a:hover{background:linear-gradient(90deg,#F6F7FB,rgba(246,247,251,0))}
+.index a:hover>div{transform:translateX(8px)}
+.index a:hover .no{transform:translateX(4px)}
+.index a:hover:before{transform:scaleX(1)}
+.index a:hover:after{opacity:1;transform:translate(0,-50%) rotate(45deg)}
+}
+
+/* Cards: why-RKS columns, sister company, facts, form */
+.col{background:#fff;border:1px solid #E3E8F0;border-radius:10px;padding:34px 32px 36px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.col:before{transition:width .4s var(--ease)}
+.col h3{margin-top:24px}
+.sister{border-radius:10px;transition:box-shadow .35s var(--ease),border-color .35s,transform .35s var(--ease)}
+.facts,.form{border-radius:10px}
+.facts{box-shadow:0 20px 40px -30px rgba(37,48,128,.35)}
+@media (hover:hover){
+.col:hover{transform:translateY(-6px);box-shadow:0 24px 44px -26px rgba(37,48,128,.4);border-color:#D2D9E6}
+.col:hover:before{width:64px}
+.sister:hover{box-shadow:0 24px 44px -30px rgba(37,48,128,.4);border-color:#C9D2E6}
+.pn a{transition:background .3s}
+.pn a:hover{background:#F6F7FB}
+.subs>div{transition:background .3s}
+.subs>div:hover{background:linear-gradient(90deg,#F6F7FB,rgba(246,247,251,0))}
+.vals>div{transition:color .3s}
+.vals>div:hover{color:var(--red)}
+}
+.pn a{padding-left:16px;padding-right:16px}
+.pn a+a{padding-left:40px}
+.fld input,.fld textarea{transition:border-color .25s}
+
+/* Call-to-action band: slow moving gradient and faint route lines */
+.cta{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#1E276C 0%,#253080 45%,#2E3A93 70%,#253080 100%);background-size:220% 220%}
+.cta:before{content:'';position:absolute;z-index:-1;inset:0;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 46px);pointer-events:none}
+.cta:after{content:'';position:absolute;z-index:-1;width:520px;height:520px;right:-140px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(184,23,39,.35),transparent 65%);pointer-events:none}
+.cta .btn{border-radius:4px}
+
+/* Footer */
+footer{background:linear-gradient(180deg,#F3F5F9,#EEF1F7)}
+footer li a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease),color .2s}
+footer li a:hover{background-size:100% 1px}
+
+/* Mobile */
+@media (max-width:960px){
+:root{--hh:66px}
+.is-scrolled header .wrap{height:58px}
+.is-scrolled header .logo img{height:38px}
+.is-scrolled header{margin-bottom:8px}
+.is-scrolled{--hh:58px}
+.mnav:not([hidden]){position:sticky;top:var(--hh);z-index:49;max-height:calc(100vh - var(--hh));overflow:auto;box-shadow:0 18px 30px -20px rgba(37,48,128,.35)}
+section{padding:68px 0}
+.col{padding:26px 22px 28px}
+.stats div:after{left:18px}
+.stats div:nth-child(3):after{left:0}
+.ph:after{width:80vw;opacity:.4}
+.pn a{padding-left:0;padding-right:0}
+.pn a+a{padding-left:0}
+.cta:after{width:360px;height:360px;right:-160px;top:-160px}
+}
+
+/* Motion: only when the visitor has not asked for reduced motion */
+@media (prefers-reduced-motion:no-preference){
+@keyframes rk-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rk-fade{from{opacity:0}to{opacity:1}}
+@keyframes rk-drift{0%{background-position:0% 0%,100% 100%,0 0}50%{background-position:100% 60%,0% 30%,0 0}100%{background-position:0% 0%,100% 100%,0 0}}
+@keyframes rk-drift2{0%{background-position:0% 0%,100% 100%,0 0}50%{background-position:100% 50%,0% 40%,0 0}100%{background-position:0% 0%,100% 100%,0 0}}
+@keyframes rk-flow{to{stroke-dashoffset:-90}}
+@keyframes rk-pulse{0%{transform:scale(1);opacity:1}70%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
+@keyframes rk-sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes rk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes rk-cta{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes rk-lines{to{background-position:460px 0}}
+
+/* page load: hero and page-header text rise in one after another */
+.hero .txt>*,.ph>*{animation:rk-up .9s var(--ease) both}
+.hero .txt>:nth-child(2),.ph>:nth-child(2){animation-delay:.08s}
+.hero .txt>:nth-child(3),.ph>:nth-child(3){animation-delay:.16s}
+.hero .txt>:nth-child(4),.ph>:nth-child(4){animation-delay:.24s}
+.hero .txt>:nth-child(5),.ph>:nth-child(5){animation-delay:.32s}
+.hero .art{animation:rk-fade 1.2s .2s var(--ease) both}
+.hero .art svg{animation:rk-float 9s 1.4s ease-in-out infinite}
+.hero:before{animation:rk-drift 24s ease-in-out infinite}
+.ph:before{animation:rk-drift2 26s ease-in-out infinite}
+.cta{animation:rk-cta 18s ease-in-out infinite}
+.cta:before{animation:rk-lines 40s linear infinite}
+
+/* route lines flow out of Mumbai; marker pulses; compass needle sways */
+.hero .art svg path[stroke-dasharray],.split .r svg path[stroke-dasharray],.mapbox svg path[stroke-dasharray]{animation:rk-flow 5s linear infinite}
+.hero .art svg circle[r="16"],.split .r svg circle[r="16"],.mapbox svg circle[r="16"]{transform-box:fill-box;transform-origin:center;animation:rk-pulse 2.6s ease-out infinite}
+.hero .art svg path[d^="M430 160"],.split .r svg path[d^="M430 160"]{transform-box:view-box;transform-origin:430px 190px;animation:rk-sway 7s ease-in-out infinite}
+
+/* scroll reveal (classes added by site.js only for content below the fold) */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.rv-l{transform:translateX(-28px)}
+.rv.rv-r{transform:translateX(28px)}
+.rv.rv-s{transform:scale(.96)}
+.rv.in{opacity:1;transform:none}
+}

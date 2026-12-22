@@ -76,4 +76,96 @@
       say('Your email app should open with this message filled in. If it does not, please write to ' + to + '.');
     });
   });
+  // ---- Motion layer: shrinking sticky header, scroll reveal, number counters ----
+  var root = document.documentElement;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Header shrinks after the visitor scrolls a little
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.pageYOffset || root.scrollTop;
+      if (y > 60) root.classList.add('is-scrolled'); else if (y < 10) root.classList.remove('is-scrolled');
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (still || !('IntersectionObserver' in window)) return;
+
+  // Scroll reveal. Only content that starts below the fold is hidden first, so nothing flashes on load.
+  var vh = window.innerHeight || root.clientHeight;
+  var groups = ['.index > a', '.cols3 > .col', '.stats > div', '.subs > div', '.faq > div', '.vals > div', '.pn > a',
+    '.cinfo > div', 'footer .g > div', '.cta .wrap > *', '.f2 > .fld', '.form > .fld'];
+  var singles = [['section > .wrap > .eyebrow', ''], ['.shead', ''], ['.split > .l', 'rv-l'], ['.split > .r', 'rv-r'],
+    ['.mapbox', 'rv-s'], ['.sister', ''], ['.quote', ''], ['.svc .intro', ''], ['.facts', 'rv-r'], ['.form', ''], ['.quote + .by', '']];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  function below(el) { return el.getBoundingClientRect().top > vh * 0.92; }
+  function arm(el, extra, delay) {
+    el.classList.add('rv');
+    if (extra) el.classList.add(extra);
+    if (delay) el.style.setProperty('--d', delay + 's');
+    el.addEventListener('transitionend', function done(ev) {
+      if (ev.target !== el || ev.propertyName !== 'opacity' || !el.classList.contains('in')) return;
+      el.classList.remove('rv', 'in', 'rv-l', 'rv-r', 'rv-s');
+      el.style.removeProperty('--d');
+      el.removeEventListener('transitionend', done);
+    });
+    io.observe(el);
+  }
+  groups.forEach(function (sel) {
+    var seen = new Map();
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (!below(el) || (el.parentElement && el.parentElement.closest('.rv'))) return;
+      var i = seen.get(el.parentElement) || 0;
+      seen.set(el.parentElement, i + 1);
+      var step = el.parentElement.children.length > 6 ? 0.05 : 0.09;
+      arm(el, '', Math.min(i, 9) * step);
+    });
+  });
+  singles.forEach(function (pair) {
+    document.querySelectorAll(pair[0]).forEach(function (el) {
+      if (!below(el) || el.closest('.rv') || el.querySelector('.rv')) return;
+      arm(el, pair[1], 0);
+    });
+  });
+
+  // Count-up numbers (25+, 5,000+ ...). The final text is exactly the original text.
+  function countUp(b) {
+    var orig = b.textContent;
+    var m = orig.match(/^(\D*)([\d,]+)(.*)$/);
+    if (!m) return;
+    var target = parseInt(m[2].replace(/,/g, ''), 10);
+    var comma = m[2].indexOf(',') > -1;
+    var fmt = function (n) { var t = String(n); return comma ? t.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : t; };
+    var t0 = null, dur = 1600;
+    b.textContent = m[1] + fmt(0) + m[3];
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      b.textContent = p < 1 ? m[1] + fmt(Math.round(target * e)) + m[3] : orig;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    return function () { requestAnimationFrame(step); };
+  }
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      if (e.target._go) setTimeout(e.target._go, 150);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stats b').forEach(function (b) {
+    b._go = countUp(b);
+    cio.observe(b);
+  });
 })();
